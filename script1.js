@@ -1,20 +1,27 @@
+
 let currentIndex = 0;
-const image = document.querySelectorAll('.carousel-image');
-function showslide(index){
- image.forEach((img, i) =>{
- img.classList.remove('active');
- if (i== index){
- img.classList.add('active');
- }
- });
+
+const images = document.querySelectorAll('.carousel-image');
+const nextButton = document.querySelector('.next');
+const prevButton = document.querySelector('.prev');
+
+function showSlide(index) {
+    images.forEach((img, i) => {
+        img.classList.toggle('active', i === index);
+    });
 }
-function nextSlide(){
- currentIndex = (currentIndex + 1) % image.length;
- showslide(currentIndex);
+
+function nextSlide() {
+    currentIndex = (currentIndex + 1) % images.length;
+    showSlide(currentIndex);
 }
-function prevSlide(){
- currentIndex = (currentIndex - 1 + image.length) % image.length;
- showslide(currentIndex);
-} document.querySelector('.next').addEventListener('click',nextSlide);
-document.querySelector('.prev').addEventListener('click',prevSlide);
+
+function prevSlide() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showSlide(currentIndex);
+}
+
+nextButton.addEventListener('click', nextSlide);
+prevButton.addEventListener('click', prevSlide);
+
 setInterval(nextSlide, 2000);
